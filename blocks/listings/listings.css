@@ -1,0 +1,104 @@
+/* Listings Block Styles */
+.listings {
+  padding: 30px 20px;
+  background-color: #fafafa;
+}
+
+.listings .listings-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 0 auto;
+  max-width: 1400px;
+}
+
+.listings .card {
+  cursor: pointer;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 280px;
+  max-width: 350px;
+}
+
+.listings .card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.listings .card:hover {
+  transform: translateY(-5px);
+}
+
+.listings .card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.listings .heart-icon {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s;
+}
+
+.listings .heart-icon:hover {
+  transform: scale(1.1);
+}
+
+.listings .heart-icon.liked {
+  color: #e0294a;
+}
+
+.listings .card-info {
+  padding: 10px 0;
+}
+
+.listings .card-info h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #222222;
+}
+
+.listings .card-info p {
+  font-size: 14px;
+  color: #717171;
+  margin: 3px 0;
+}
+
+.listings .price {
+  margin-top: 8px;
+}
+
+.listings .price strong {
+  font-size: 16px;
+  color: #222222;
+}
+
+@media (max-width: 768px) {
+  .listings {
+    padding: 20px 15px;
+  }
+
+  .listings .listings-container {
+    gap: 25px;
+  }
+  
+  .listings .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  
+  .listings .card img {
+    height: 250px;
+  }
+}
